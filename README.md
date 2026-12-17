@@ -24,7 +24,16 @@ Evolución del sistema para soportar una cartera de múltiples clientes, trazabi
 * **Ordenamiento y Recorrido Seguro (`Comparator` e `Iterator`):** Emisión de resúmenes de cuenta en `Controllers` utilizando copias superficiales para preservar el orden cronológico original, criterios de ordenamiento por monto mediante `Comparator` y recorrido visual con `Iterator`.
 
 ---
+### Punto 3: Manejo de Excepciones (`punto3_excepciones`)
+Evolución del sistema incorporando control de errores y reglas de negocio mediante excepciones personalizadas para garantizar un flujo seguro sin interrupciones inesperadas:
+- **Excepciones *Checked* (`Exception`):**
+  - `ClienteNoEncontradoException`: Se lanza desde `ClienteRepository` cuando el DNI consultado no existe en el padrón, obligando al controlador a gestionar la ausencia del cliente.
+  - `SaldoInsuficienteException`: Controla intentos de extracción que superen el saldo disponible (o el límite de descubierto en `CuentaCorriente`).
+- **Excepciones *Unchecked* (`RuntimeException`):**
+  - `MontoInvalidoException`: Valida entradas de negocio impidiendo depósitos o extracciones con montos menores o iguales a cero.
+- **Control en Capa de Orquestación (`Controllers`):** Uso de bloques `try-catch` para capturar tanto las excepciones de negocio como `NumberFormatException` en entradas por consola, manteniendo la trazabilidad de operaciones fallidas en el historial de movimientos.
 
+---
 ## Ejecución
 
 1. Clonar el repositorio:
