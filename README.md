@@ -34,6 +34,15 @@ Evolución del sistema incorporando control de errores y reglas de negocio media
 - **Control en Capa de Orquestación (`Controllers`):** Uso de bloques `try-catch` para capturar tanto las excepciones de negocio como `NumberFormatException` en entradas por consola, manteniendo la trazabilidad de operaciones fallidas en el historial de movimientos.
 
 ---
+### Punto 4: Entrada y Salida de Archivos (`punto4_archivos`)
+Evolución del sistema para incorporar persistencia básica en formato CSV mediante operaciones de lectura y escritura de archivos, manteniendo la separación de responsabilidades:
+- **Servicio Dedicado (`ArchivoService`):** Creación de una clase en el paquete `repository` para centralizar la entrada/salida de archivos (`BufferedReader` y `BufferedWriter`), aislando estas operaciones de las entidades y del controlador.
+- **Carga de Clientes desde CSV:** Implementación de `cargarClienteDesdeArchivo` para leer el padrón inicial (nombre, apellido, DNI, saldos y descubierto) desde `punto4_archivos/data/clientes.csv`, parsear cada línea y poblar `ClienteRepository` reemplazando los datos *hardcodeados*.
+- **Exportación de Reportes a CSV:** Implementación de `exportarReportes` para generar archivos CSV con los movimientos de una cuenta (con fecha formateada mediante `DateTimeFormatter`, tipo y monto).
+- **Orquestación en el Menú (`Controllers`):** Eliminación de la carga inicial desde `Main` para delegar todo el control al usuario: se añadió la opción de carga de clientes en el menú principal y la exportación del reporte ordenado dentro de `menuReporte`.
+- **Manejo de Errores:** Gestión de excepciones de E/S (`IOException`), validaciones de existencia de archivo y captura de errores de formato en el CSV (`NumberFormatException` y `ArrayIndexOutOfBoundsException`).
+
+---
 ## Ejecución
 
 1. Clonar el repositorio:
