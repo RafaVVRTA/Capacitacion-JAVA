@@ -43,6 +43,14 @@ Evolución del sistema para incorporar persistencia básica en formato CSV media
 - **Manejo de Errores:** Gestión de excepciones de E/S (`IOException`), validaciones de existencia de archivo y captura de errores de formato en el CSV (`NumberFormatException` y `ArrayIndexOutOfBoundsException`).
 
 ---
+### Punto 5: Java Streams y Expresiones Lambda (`punto5_streams`)
+Evolución del sistema incorporando programación funcional para filtrar, transformar y resumir el historial de movimientos de cada cuenta de forma declarativa:
+- **Filtrado con `filter`:** Implementación en `Cuenta` (`filtraMontoMinimo`) para obtener únicamente los movimientos iguales o mayores a un monto determinado sin modificar la lista original.
+- **Transformación con `map`:** Implementación de `obtenerResumenTexto` para convertir la `List<Movimiento>` en una `List<String>` con formato legible (`Tipo - $Monto`).
+- **Agregación con `reduce`:** Implementación de `calcularTotalPorTipo` para calcular el monto total acumulado según el tipo de operación (`Deposito` o `Extraccion`).
+- **Integración en Reportes (`Controllers`):** Incorporación de las nuevas opciones dentro de `menuReporte` utilizando expresiones lambda (por ejemplo, `forEach`) para mostrar los resúmenes y totales por consola.
+
+---
 ### Punto 6: Multithreading y Concurrencia (`punto6_concurrencia`)
 Evolución del sistema para simular operaciones bancarias en paralelo sobre una misma cuenta, garantizando la integridad de los datos mediante sincronización y administración eficiente de hilos:
 - **Servicio de Simulación (`SimuladorConcurrencia`):** Creación de una clase dedicada en el paquete `repository` para aislar la lógica de concurrencia respecto a las entidades y al controlador del menú.
