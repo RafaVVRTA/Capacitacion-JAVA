@@ -43,6 +43,15 @@ Evolución del sistema para incorporar persistencia básica en formato CSV media
 - **Manejo de Errores:** Gestión de excepciones de E/S (`IOException`), validaciones de existencia de archivo y captura de errores de formato en el CSV (`NumberFormatException` y `ArrayIndexOutOfBoundsException`).
 
 ---
+### Punto 6: Multithreading y Concurrencia (`punto6_concurrencia`)
+Evolución del sistema para simular operaciones bancarias en paralelo sobre una misma cuenta, garantizando la integridad de los datos mediante sincronización y administración eficiente de hilos:
+- **Servicio de Simulación (`SimuladorConcurrencia`):** Creación de una clase dedicada en el paquete `repository` para aislar la lógica de concurrencia respecto a las entidades y al controlador del menú.
+- **Manejo de Hilos (`Thread` y `Runnable`):** Implementación de `simularConHilos` para modelar múltiples canales operando en simultáneo sobre una misma `Cuenta` (transferencias recibidas, cajero automático y débito automático), lanzando los hilos con `start()` y sincronizando su finalización con `join()`.
+- **Ejecutor de Tareas (`ExecutorService`):** Implementación de `simularConExecutor` utilizando un pool fijo de hilos reutilizables (`Executors.newFixedThreadPool`) para despachar operaciones concurrentes con `submit()` y realizar un cierre ordenado mediante `shutdown()` y `awaitTermination()`.
+- **Sincronización y *Thread-Safety* (`synchronized`):** Protección de los métodos que acceden o modifican el estado compartido (`saldo` y `movimientos`) en `Cuenta`, `CajaAhorro` y `CuentaCorriente` para evitar condiciones de carrera (*race conditions*).
+- **Integración en el Menú (`Controllers`):** Incorporación de la opción de simulación concurrente en el menú principal, verificando la sesión del cliente activo y permitiendo seleccionar la cuenta sobre la cual ejecutar las pruebas.
+
+---
 ## Ejecución
 
 1. Clonar el repositorio:
